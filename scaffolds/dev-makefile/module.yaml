@@ -1,0 +1,7 @@
+name: dev-makefile
+kind: dev
+requires: []
+conflicts: []
+files:
+  - src: files/Makefile.tmpl
+    dest: Makefile

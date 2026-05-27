@@ -1,0 +1,14 @@
+name: app-cli
+kind: app
+requires: []
+conflicts: []
+goDeps:
+  - module: github.com/spf13/cobra
+    version: v1.10.2
+files:
+  - src: files/main.go.tmpl
+    dest: main.go
+  - src: files/cmd/root.go.tmpl
+    dest: cmd/root.go
+  - src: files/cmd/version.go.tmpl
+    dest: cmd/version.go

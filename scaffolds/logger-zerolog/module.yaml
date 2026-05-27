@@ -1,0 +1,10 @@
+name: logger-zerolog
+kind: feature
+requires: []
+conflicts: []
+goDeps:
+  - module: github.com/rs/zerolog
+    version: v1.34.0
+files:
+  - src: files/pkg/logger/logger.go.tmpl
+    dest: pkg/logger/logger.go

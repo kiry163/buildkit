@@ -1,0 +1,10 @@
+name: cache-redis
+kind: feature
+requires: []
+conflicts: []
+goDeps:
+  - module: github.com/redis/go-redis/v9
+    version: v9.17.0
+files:
+  - src: files/pkg/cache/redis.go.tmpl
+    dest: pkg/cache/redis.go

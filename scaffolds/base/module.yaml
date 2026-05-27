@@ -1,0 +1,9 @@
+name: base
+kind: core
+requires: []
+conflicts: []
+files:
+  - src: files/.gitignore.tmpl
+    dest: .gitignore
+  - src: files/go.mod.tmpl
+    dest: go.mod

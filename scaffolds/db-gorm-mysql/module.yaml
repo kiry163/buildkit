@@ -1,0 +1,12 @@
+name: db-gorm-mysql
+kind: feature
+requires: []
+conflicts: []
+goDeps:
+  - module: gorm.io/gorm
+    version: v1.31.1
+  - module: gorm.io/driver/mysql
+    version: v1.6.0
+files:
+  - src: files/pkg/database/mysql.go.tmpl
+    dest: pkg/database/mysql.go

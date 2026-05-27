@@ -1,0 +1,25 @@
+app:
+  name: demo
+
+server:
+  port: 8080
+
+log:
+  level: info
+  format: console
+
+mysql:
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: password
+  database: demo
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 1h
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: ""
+  db: 0

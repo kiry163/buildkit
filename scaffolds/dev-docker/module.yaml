@@ -1,0 +1,7 @@
+name: dev-docker
+kind: dev
+requires: []
+conflicts: []
+files:
+  - src: files/Dockerfile.tmpl
+    dest: Dockerfile

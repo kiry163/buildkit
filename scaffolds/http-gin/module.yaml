@@ -1,0 +1,11 @@
+name: http-gin
+kind: feature
+requires:
+  - app-http
+conflicts: []
+goDeps:
+  - module: github.com/gin-gonic/gin
+    version: v1.11.0
+files:
+  - src: files/internal/router/gin.go.tmpl
+    dest: internal/router/gin.go

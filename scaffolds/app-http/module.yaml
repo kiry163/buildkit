@@ -1,0 +1,19 @@
+name: app-http
+kind: app
+requires: []
+conflicts: []
+files:
+  - src: files/cmd/server/main.go.tmpl
+    dest: cmd/server/main.go
+  - src: files/internal/bootstrap/app.go.tmpl
+    dest: internal/bootstrap/app.go
+  - src: files/internal/handler/health.go.tmpl
+    dest: internal/handler/health.go
+  - src: files/internal/router/router.go.tmpl
+    dest: internal/router/router.go
+  - src: files/internal/model/health.go.tmpl
+    dest: internal/model/health.go
+  - src: files/internal/repository/repository.go.tmpl
+    dest: internal/repository/repository.go
+  - src: files/internal/service/service.go.tmpl
+    dest: internal/service/service.go

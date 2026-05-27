@@ -1,0 +1,13 @@
+name: config-viper-yaml
+kind: feature
+requires:
+  - app-http
+conflicts: []
+goDeps:
+  - module: github.com/spf13/viper
+    version: v1.20.1
+files:
+  - src: files/configs/config.yaml.tmpl
+    dest: configs/config.yaml
+  - src: files/internal/config/config.go.tmpl
+    dest: internal/config/config.go

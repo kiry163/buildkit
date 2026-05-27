@@ -1,0 +1,21 @@
+package router
+
+import (
+	"github.com/gin-gonic/gin"
+	"github.com/rs/zerolog"
+
+	"{{ .Module }}/internal/config"
+	"{{ .Module }}/internal/handler"
+)
+
+type Router struct {
+	engine *gin.Engine
+}
+
+func New(cfg config.Config, log zerolog.Logger, h *handler.Handler) *Router {
+	_ = cfg
+	_ = log
+	engine := gin.New()
+	engine.GET("/health", h.Health)
+	return &Router{engine: engine}
+}

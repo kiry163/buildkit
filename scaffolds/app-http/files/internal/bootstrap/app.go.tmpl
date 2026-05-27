@@ -1,0 +1,39 @@
+package bootstrap
+
+import (
+	"fmt"
+
+	"{{ .Module }}/internal/config"
+	"{{ .Module }}/internal/handler"
+	"{{ .Module }}/internal/router"
+	"{{ .Module }}/pkg/database"
+	"{{ .Module }}/pkg/logger"
+	"github.com/rs/zerolog"
+)
+
+type App struct {
+	cfg    config.Config
+	logger zerolog.Logger
+	router *router.Router
+}
+
+func New() *App {
+	cfg := config.Load()
+	log := logger.New()
+	db := database.Open(cfg)
+	h := handler.New(log, db)
+	r := router.New(cfg, log, h)
+	return &App{
+		cfg:    cfg,
+		logger: log,
+		router: r,
+	}
+}
+
+func (a *App) Run() {
+	addr := fmt.Sprintf(":%d", a.cfg.App.Port)
+	a.logger.Info().Str("addr", addr).Msg("server starting")
+	if err := a.router.Engine().Run(addr); err != nil {
+		a.logger.Fatal().Err(err).Msg("server stopped")
+	}
+}

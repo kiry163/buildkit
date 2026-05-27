@@ -1,0 +1,9 @@
+app:
+  name: {{ .Name }}
+  port: 8080
+
+mysql:
+  dsn: root:password@tcp(127.0.0.1:3306)/{{ .Name }}?charset=utf8mb4&parseTime=True&loc=Local
+
+redis:
+  addr: 127.0.0.1:6379

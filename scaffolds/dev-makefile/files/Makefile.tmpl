@@ -1,0 +1,9 @@
+run:
+{{ if eq .Type "cli" }}
+	go run .
+{{ else }}
+	go run ./cmd/server
+{{ end }}
+
+test:
+	go test ./...

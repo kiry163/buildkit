@@ -1,0 +1,10 @@
+package main
+
+import (
+	"{{ .Module }}/internal/bootstrap"
+)
+
+func main() {
+	app := bootstrap.New()
+	app.Run()
+}

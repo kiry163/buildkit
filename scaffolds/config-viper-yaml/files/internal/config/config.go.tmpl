@@ -1,0 +1,41 @@
+package config
+
+import "github.com/spf13/viper"
+
+type Config struct {
+	App   AppConfig
+	MySQL MySQLConfig
+	Redis RedisConfig
+}
+
+type AppConfig struct {
+	Name string
+	Port int
+}
+
+type MySQLConfig struct {
+	DSN string
+}
+
+type RedisConfig struct {
+	Addr string
+}
+
+func Load() Config {
+	v := viper.New()
+	v.SetConfigFile("configs/config.yaml")
+	_ = v.ReadInConfig()
+
+	return Config{
+		App: AppConfig{
+			Name: v.GetString("app.name"),
+			Port: v.GetInt("app.port"),
+		},
+		MySQL: MySQLConfig{
+			DSN: v.GetString("mysql.dsn"),
+		},
+		Redis: RedisConfig{
+			Addr: v.GetString("redis.addr"),
+		},
+	}
+}

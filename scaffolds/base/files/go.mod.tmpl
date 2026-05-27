@@ -1,0 +1,10 @@
+module {{ .Module }}
+
+go 1.25.0
+{{ if .GoDeps }}
+require (
+{{- range .GoDeps }}
+	{{ .Module }} {{ .Version }}
+{{- end }}
+)
+{{ end }}
